@@ -17,6 +17,10 @@ var BASIC_TESTS = [
   ['police', 'police'],
   ['sheep', 'sheep'],
   ['series', 'series'],
+  ['TimeSeries', 'TimeSeries'],
+  ['timeSeries', 'timeSeries'],
+  ['PriceSeries', 'PriceSeries'],
+  ['TimeNews', 'TimeNews'],
   ['agenda', 'agenda'],
   ['news', 'news'],
   ['reindeer', 'reindeer'],
@@ -49,6 +53,10 @@ var BASIC_TESTS = [
   ['wife', 'wives'],
   ['guest', 'guests'],
   ['thing', 'things'],
+  ['hearingAid', 'hearingAids'],
+  ['visualAid', 'visualAids'],
+  ['walkingStaff', 'walkingStaffs'],
+  ['timeStaff', 'timeStaffs'],
   ['mess', 'messes'],
   ['guess', 'guesses'],
   ['person', 'people'],
@@ -815,6 +823,17 @@ describe('pluralize', function () {
       pluralize.addSingularRule(/singles$/, 'singular');
 
       expect(pluralize.singular('singles')).to.equal('singular');
+    });
+
+    it('should apply custom rules to camel-case uncountable suffixes', function () {
+      pluralize.addPluralRule(/reportseries$/i, 'reportserieses');
+      pluralize.addSingularRule(/reportseries$/i, 'reportseriesitem');
+
+      expect(pluralize.plural('reportSeries')).to.equal('reportserieses');
+      expect(pluralize.singular('reportSeries')).to.equal('reportseriesitem');
+      expect(pluralize.isPlural('reportSeries')).to.equal(false);
+      expect(pluralize.isSingular('reportSeries')).to.equal(false);
+      expect(pluralize.singular('timeSeries')).to.equal('timeSeries');
     });
 
     it('should allow new plural matching rules to be strings', function () {

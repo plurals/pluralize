@@ -43,6 +43,7 @@ var BASIC_TESTS = [
   ['man', 'men'],
   ['superman', 'supermen'],
   ['ox', 'oxen'],
+  ['corpus', 'corpora'],
   ['bus', 'buses'],
   ['airbus', 'airbuses'],
   ['railbus', 'railbuses'],

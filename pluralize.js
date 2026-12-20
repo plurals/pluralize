@@ -298,6 +298,10 @@
     ['torpedo', 'torpedoes'],
     // Ends with `us`.
     ['genus', 'genera'],
+    ['zoon', 'zoa'],
+    ['hydrozoan', 'hydrozoa'],
+    ['spermatozoan', 'spermatozoa'],
+    ['protozoon', 'protozoa'],
     ['viscus', 'viscera'],
     // Ends with `ma`.
     ['stigma', 'stigmata'],

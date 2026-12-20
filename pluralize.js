@@ -298,6 +298,10 @@
     ['torpedo', 'torpedoes'],
     // Ends with `us`.
     ['genus', 'genera'],
+    ['fuse', 'fuses'],
+    ['lens', 'lenses'],
+    ['excuse', 'excuses'],
+    ['refuse', 'refuses'],
     ['viscus', 'viscera'],
     // Ends with `ma`.
     ['stigma', 'stigmata'],

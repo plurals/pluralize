@@ -10,6 +10,7 @@ var pluralize = require('./');
  */
 var BASIC_TESTS = [
   // Uncountables.
+  ['data', 'data'],
   ['firmware', 'firmware'],
   ['fish', 'fish'],
   ['media', 'media'],
@@ -127,7 +128,6 @@ var BASIC_TESTS = [
   ['criterion', 'criteria'],
   ['phenomenon', 'phenomena'],
   ['addendum', 'addenda'],
-  ['datum', 'data'],
   ['forum', 'forums'],
   ['millennium', 'millennia'],
   ['alumnus', 'alumni'],
@@ -832,5 +832,12 @@ describe('pluralize', function () {
 
       expect(pluralize.singular('mornings')).to.equal('suck');
     });
+  });
+});
+
+describe('data as an uncountable noun', function () {
+  it('still pluralizes datum to data', function () {
+    expect(pluralize.plural('datum')).to.equal('data');
+    expect(pluralize.singular('data')).to.equal('data');
   });
 });

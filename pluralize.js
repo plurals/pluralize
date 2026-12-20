@@ -298,6 +298,7 @@
     ['torpedo', 'torpedoes'],
     // Ends with `us`.
     ['genus', 'genera'],
+    ['corpus', 'corpora'],
     ['viscus', 'viscera'],
     // Ends with `ma`.
     ['stigma', 'stigmata'],

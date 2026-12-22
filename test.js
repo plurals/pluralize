@@ -834,3 +834,11 @@ describe('pluralize', function () {
     });
   });
 });
+
+describe('they', function () {
+  it('uses he as the default singular without changing she pluralization', function () {
+    expect(pluralize.singular('they')).to.equal('he');
+    expect(pluralize.singular('They')).to.equal('He');
+    expect(pluralize.plural('she')).to.equal('they');
+  });
+});

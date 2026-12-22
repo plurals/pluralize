@@ -272,8 +272,8 @@
     // Pronouns.
     ['I', 'we'],
     ['me', 'us'],
-    ['he', 'they'],
     ['she', 'they'],
+    ['he', 'they'],
     ['them', 'them'],
     ['myself', 'ourselves'],
     ['yourself', 'yourselves'],

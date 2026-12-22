@@ -834,3 +834,11 @@ describe('pluralize', function () {
     });
   });
 });
+
+describe('buffalo', function () {
+  it('recognizes the plural and preserves case', function () {
+    expect(pluralize.isPlural('Buffaloes')).to.equal(true);
+    expect(pluralize.singular('Buffaloes')).to.equal('Buffalo');
+    expect(pluralize.plural('Buffalo')).to.equal('Buffaloes');
+  });
+});

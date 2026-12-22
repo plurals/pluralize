@@ -252,6 +252,15 @@
   };
 
   /**
+   * Remove a string uncountable rule. Regex rules are unaffected.
+   *
+   * @param {string} word
+   */
+  pluralize.removeUncountableRule = function (word) {
+    delete uncountables[word.toLowerCase()];
+  };
+
+  /**
    * Add an irregular word definition.
    *
    * @param {string} single
@@ -263,6 +272,19 @@
 
     irregularSingles[single] = plural;
     irregularPlurals[plural] = single;
+  };
+
+  /**
+   * Remove an irregular word pair if it is still registered.
+   *
+   * @param {string} single
+   * @param {string} plural
+   */
+  pluralize.removeIrregularRule = function (single, plural) {
+    single = single.toLowerCase();
+    plural = plural.toLowerCase();
+    if (irregularSingles[single] === plural) delete irregularSingles[single];
+    if (irregularPlurals[plural] === single) delete irregularPlurals[plural];
   };
 
   /**

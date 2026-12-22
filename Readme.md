@@ -73,10 +73,18 @@ pluralize.plural('irregular') //=> "irregulars"
 pluralize.addIrregularRule('irregular', 'regular')
 pluralize.plural('irregular') //=> "regular"
 
+// Remove the matching irregular pair:
+pluralize.removeIrregularRule('irregular', 'regular')
+pluralize.plural('irregular') //=> "irregulars"
+
 // Example of uncountable rule (rules without singular/plural in context):
 pluralize.plural('paper') //=> "papers"
 pluralize.addUncountableRule('paper')
 pluralize.plural('paper') //=> "paper"
+
+// Remove a literal uncountable rule to use the normal plural rules:
+pluralize.removeUncountableRule('media')
+pluralize.plural('media') //=> "medias"
 
 // Example of asking whether a word looks singular or plural:
 pluralize.isPlural('test') //=> false

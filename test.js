@@ -834,3 +834,24 @@ describe('pluralize', function () {
     });
   });
 });
+
+describe('removing irregular rules', function () {
+  it('removes both directions of a matching pair', function () {
+    pluralize.addIrregularRule('widgetfoo', 'widgetbar');
+    pluralize.removeIrregularRule('WIDGETFOO', 'WIDGETBAR');
+    expect(pluralize.plural('widgetfoo')).to.equal('widgetfoos');
+    expect(pluralize.singular('widgetbar')).to.equal('widgetbar');
+  });
+  it('does not remove a replacement rule', function () {
+    pluralize.addIrregularRule('widgetfoo', 'widgetbaz');
+    pluralize.removeIrregularRule('widgetfoo', 'widgetbar');
+    expect(pluralize.plural('widgetfoo')).to.equal('widgetbaz');
+  });
+});
+
+describe('removing uncountable rules', function () {
+  it('allows media to use the regular plural rules', function () {
+    pluralize.removeUncountableRule('MEDIA');
+    expect(pluralize.plural('media')).to.equal('medias');
+  });
+});

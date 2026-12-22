@@ -307,6 +307,7 @@
     ['schema', 'schemata'],
     ['anathema', 'anathemata'],
     // Other irregular rules.
+    ['buffalo', 'buffaloes'],
     ['ox', 'oxen'],
     ['axe', 'axes'],
     ['die', 'dice'],

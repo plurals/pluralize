@@ -83,6 +83,18 @@ pluralize.isPlural('test') //=> false
 pluralize.isSingular('test') //=> true
 ```
 
+## Limitations
+
+Rules are heuristic and cannot guarantee that
+`singular(plural(word)) === word`. For example, `data` pluralizes to
+`data` but singularizes to `datum`; `os` singularizes to `o`.
+Acronyms and ambiguous word forms may also need application specific rules.
+
+Uncountable words such as `sheep` and `media` can return true from both
+`isSingular` and `isPlural`. These predicates describe the matching
+rules, not a separate classification of countability. There is no public
+countability predicate; keep a domain specific list if you need one.
+
 ## License
 
 MIT

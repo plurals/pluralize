@@ -85,6 +85,7 @@
    * @return {string}
    */
   function replace (word, rule) {
+    rule[0].lastIndex = 0;
     return word.replace(rule[0], function (match, index) {
       var result = interpolate(rule[1], arguments);
 
@@ -116,6 +117,7 @@
     while (len--) {
       var rule = rules[len];
 
+      rule[0].lastIndex = 0;
       if (rule[0].test(word)) return replace(word, rule);
     }
 

@@ -785,6 +785,52 @@ describe('pluralize', function () {
   });
 
   describe('adding new rules', function () {
+    ['g', 'y'].forEach(function (flag) {
+      var word = flag === 'g' ? 'wug' : 'widget';
+      var title = word.charAt(0).toUpperCase() + word.slice(1);
+
+      it('should reuse a stateful plural rule with ' + flag, function () {
+        var rule = new RegExp('^(' + word + ')$', 'i' + flag);
+        pluralize.addPluralRule(rule, '$1en');
+
+        for (var i = 0; i < 3; i++) {
+          rule.lastIndex = 0;
+          rule.test(word);
+          expect(pluralize.plural(word)).to.equal(word + 'en');
+          expect(pluralize.plural(title)).to.equal(title + 'en');
+          expect(pluralize.isPlural(word)).to.equal(false);
+        }
+      });
+
+      it('should reuse a stateful singular rule with ' + flag, function () {
+        var rule = new RegExp('^(' + word + ')en$', 'i' + flag);
+        pluralize.addSingularRule(rule, '$1');
+
+        for (var i = 0; i < 3; i++) {
+          rule.lastIndex = 0;
+          rule.test(word + 'en');
+          expect(pluralize.singular(word + 'en')).to.equal(word);
+          expect(pluralize.singular(title + 'en')).to.equal(title);
+          expect(pluralize.isSingular(word + 'en')).to.equal(false);
+        }
+      });
+
+      it('should reuse a stateful uncountable rule with ' + flag, function () {
+        var word = 'blorf' + flag;
+        var rule = new RegExp('^' + word + '$', flag);
+        pluralize.addUncountableRule(rule);
+
+        for (var i = 0; i < 3; i++) {
+          rule.lastIndex = 0;
+          rule.test(word);
+          expect(pluralize.plural(word)).to.equal(word);
+          expect(pluralize.singular(word)).to.equal(word);
+          expect(pluralize.isPlural(word)).to.equal(true);
+          expect(pluralize.isSingular(word)).to.equal(true);
+        }
+      });
+    });
+
     it('uncountable rules', function () {
       expect(pluralize('paper')).to.equal('papers');
 
